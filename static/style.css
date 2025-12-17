@@ -1,0 +1,277 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+    background-color: #f0f2f5;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+#toolbar {
+    display: flex;
+    width: 100%;
+    height: 40px;
+    background-color: #fff;
+    border-bottom: 1px solid #d9d9d9;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    z-index: 10;
+    align-items: center;
+    padding: 0 10px;
+    gap: 10px;
+}
+
+.menu {
+    position: relative;
+    padding: 0 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.menu:hover {
+    background-color: #f0f0f0;
+}
+
+.menu.open .dropdown {
+    display: block;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #d9d9d9;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    padding: 10px;
+    min-width: 200px;
+    max-height: 400px; /* Adjust as needed */
+    overflow-y: auto;
+}
+
+.submenu {
+    margin-bottom: 10px;
+}
+
+.submenu-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #8c8c8c;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.tool-button {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 4px;
+    background-color: #f7f7f7;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.tool-button:hover {
+    background-color: #e6f7ff;
+    border-color: #91d5ff;
+}
+
+.tool-button.active {
+    background-color: #096dd9;
+    color: white;
+    border-color: #096dd9;
+}
+
+
+#main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#modal-container.hidden {
+    display: none;
+}
+
+#modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    position: relative;
+    width: 80%;
+    max-width: 800px;
+}
+
+#modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#latex-modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#latex-modal-container.hidden {
+    display: none;
+}
+
+#latex-modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    position: relative;
+    width: 80%;
+    max-width: 800px;
+}
+
+#latex-modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#latex-code {
+    width: 100%;
+    resize: none;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 5px;
+}
+
+.element {
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+    cursor: pointer;
+}
+
+.element:hover {
+    background-color: #f0f0f0;
+}
+
+.element.diatomic-nonmetal { background-color: #a0ffa0; }
+.element.noble-gas { background-color: #c0ffff; }
+.element.alkali-metal { background-color: #ffc0c0; }
+.element.alkaline-earth-metal { background-color: #ffd8b0; }
+.element.metalloid { background-color: #d8c8b8; }
+.element.polyatomic-nonmetal { background-color: #a0ffa0; }
+.element.post-transition-metal { background-color: #d8d8d8; }
+
+.empty {
+    border: none;
+}
+
+#properties-bar {
+    height: 48px;
+    background-color: #fff;
+    border-bottom: 1px solid #d9d9d9;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    z-index: 5;
+    gap: 20px;
+}
+
+.property {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.property label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #595959;
+}
+
+.property input[type="color"] {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.property input[type="range"] {
+    cursor: pointer;
+}
+
+.property span {
+    font-size: 12px;
+    min-width: 20px;
+    text-align: right;
+}
+
+
+#canvas {
+    flex-grow: 1;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+#text-editor {
+    position: absolute;
+    display: none; /* use display none instead of hidden class for this one */
+    background-color: #ffffff;
+    border: 1px dashed #ccc;
+    resize: none;
+    outline: none;
+    font-family: sans-serif;
+    padding: 2px;
+    z-index: 100;
+}
+
+#text-editor.visible {
+    display: block;
+}

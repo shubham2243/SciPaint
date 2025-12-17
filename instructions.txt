@@ -1,0 +1,35 @@
+Instructions for running the SciPaint application:
+
+1.  **Set up the environment:**
+    *   Make sure you have Python 3 installed on your system.
+    *   Open a terminal or command prompt in the 'SciPaint' directory.
+    *   Create a Python virtual environment by running the following command:
+        `python -m venv .venv`
+
+2.  **Activate the virtual environment:**
+    *   On Windows, run:
+        `.venv\Scripts\activate`
+    *   On macOS or Linux, run:
+        `source .venv/bin/activate`
+
+3.  **Install dependencies:**
+    *   With the virtual environment activated, install the required Python packages by running:
+        `pip install -r requirements.txt`
+
+4.  **Run the application:**
+    *   Start the web server by running the following command:
+        `uvicorn main:app --reload`
+    *   You will see output indicating that the server is running, usually on `http://127.0.0.1:8000`.
+
+5.  **Access the application:**
+    *   Open your web browser and navigate to the address shown in the terminal (e.g., `http://127.0.0.1:8000`).
+    *   You should now see the SciPaint application.
+
+**General Instructions:**
+
+*   **Toolbar (Left):** Select your drawing tool (pencil, line, shapes, bonds, etc.).
+*   **Properties Bar (Top):** Adjust color, size, and style for your selected tool.
+*   **Canvas:** Click and drag to draw. Some tools, like stamps (benzene, charges), only require a single click.
+*   **Snapping:** Hold the 'Shift' key while drawing lines or bonds to snap them to common chemical angles.
+*   **Export:** Use the export buttons in the 'Actions' section of the toolbar to save your drawing as a PNG or SVG file.
+*   **Home:** The 'Home' button will clear the canvas for a new drawing.
