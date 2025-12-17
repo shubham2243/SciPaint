@@ -43,7 +43,5 @@ A web-based application for drawing chemical structures.
 If you use SciPaint in your research or work, please consider citing it. While there isn't a formal publication yet, acknowledging the tool helps its visibility and development. You can cite it as:
 
 ```
-Shubham Tarafder. SciPaint. (2025). URL: [Link to your GitHub Repository]
+Shubham Tarafder. SciPaint. (2025). URL: https://github.com/shubham2243/SciPaint
 ```
-(Remember to replace `[Link to your GitHub Repository]` with the actual URL once uploaded.)
-
