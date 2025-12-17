@@ -1,6 +1,11 @@
+<p align="center">
+  <img src="static/SciPaint.png" alt="SciPaint Logo" width="200"/>
+</p>
+
 # SciPaint
 
 A web-based application for drawing chemical structures.
+
 
 ## Features
 
